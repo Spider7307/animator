@@ -57,6 +57,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   overflow: hidden;
 }
 .code-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,6 +65,53 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   padding: 10px 14px;
   background: #1a1a3e;
   border-bottom: 1px solid #3a3a5e;
+}
+.code-header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.restart-all-btn {
+  padding: 5px 8px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  background: #222238;
+  color: #d4c5a0;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.restart-all-btn:hover { background: #3a3a5e; }
+.restart-all-confirm {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 8px;
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  width: min(300px, calc(100% - 16px));
+  padding: 10px;
+  border: 1px solid #8a4a4a;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-size: 12px;
+}
+.restart-all-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+.restart-all-confirm button {
+  padding: 5px 8px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  background: #222238;
+  color: #d4c5a0;
+  cursor: pointer;
+}
+.restart-all-confirm button:first-child {
+  border-color: #8a4a4a;
 }
 .code-title {
   color: #e8d8b0;
@@ -187,8 +235,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   left:24px;
   z-index:10;
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   gap:12px;
+  max-width:calc(100% - 48px);
   /*color:*/
 }
 .drawing-library select {
@@ -275,6 +325,21 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   color: #d4c5a0;
   cursor: pointer;
 }
+.drawing-library-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.drawing-library-actions > button {
+  padding: 6px 9px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  background: #222238;
+  color: #d4c5a0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.drawing-library-actions > button:hover { background: #3a3a5e; }
 .save-state {
   color: #b8c2d8;
   font: 11px monospace;
