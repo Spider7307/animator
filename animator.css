@@ -1,0 +1,406 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* The interpreter's List(Path) (or its error), shown as text before the
+   animation pane is built. */
+.output {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+.drawing-library {
+  position:absolute;
+  top:16px;
+  left:24px;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  /*color:*/
+}
+.drawing-library select {
+  min-width:180px;
+  padding: 8px 12px;
+  /*background:;
+  color:;*/
+  border:1px solid/*#ffffff*/;
+  border-radius:5px;
+  font-size:14px;
+  cursor:pointer;
+}
+.new-drawing-form {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #1a1a2e;
+  border: 1px solid #4a4a8a;
+  border-radius: 5px;
+  color: #d4c5a0;
+  white-space: nowrap;
+}
+.delete-confirmation {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #1a1a2e;
+  border: 1px solid #8a4a4a;
+  border-radius: 5px;
+  color: #d4c5a0;
+  white-space: nowrap;
+}
+.new-drawing-form input {
+  width: 150px;
+  padding: 6px 8px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+}
+.new-drawing-form button {
+  padding: 6px 10px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.delete-confirmation button,
+.delete-drawing {
+  padding: 6px 10px;
+  border: 1px solid #8a4a4a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.controls {
+  position:absolute;
+  top:65px;
+  left:24px;
+  z-index:5;
+  display:flex;
+  gap:24px;
+  align-items:center;
+  /*color:;*/
+}
+.controls > div {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.controls input[type="range"] {
+  width:110px;
+  cursor:pointer;
+}
+.line-colors {
+  position: absolute;
+  top: 112px;
+  right: 16px;
+  z-index: 5;
+  width: min(520px, calc(100% - 32px));
+  box-sizing: border-box;
+  color: #d4c5a0;
+}
+.line-colors[open] {
+  background: #1a1a2e;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+}
+.line-colors summary {
+  padding: 8px 10px;
+  cursor: pointer;
+  background: #1a1a2e;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+}
+.line-color-list {
+  max-height: 55vh;
+  overflow: auto;
+  padding: 8px;
+}
+.all-line-colors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #33334d;
+}
+.all-color-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.all-color-picker input {
+  width: 34px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+.all-line-colors > button {
+  padding: 5px 8px;
+  border: 1px solid #6a6a8a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.color-presets {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.color-preset {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #d4c5a0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.rainbow-color-preset {
+  width: auto;
+  min-width: 62px;
+  padding: 3px 6px;
+  background: linear-gradient(90deg, #39d98a 0 25%, #4cc9f0 25% 50%, #f8d66d 50% 75%, #ff8c69 75%);
+  color: #14141c;
+  font: bold 10px sans-serif;
+}
+.full-rainbow-color-preset {
+  width: auto;
+  min-width: 82px;
+  padding: 3px 6px;
+  background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+  color: #ffffff;
+  font: bold 10px sans-serif;
+  text-shadow: 0 1px 2px #000000;
+}
+.line-color-row {
+  display: grid;
+  grid-template-columns: 54px 18px 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 0;
+  border-bottom: 1px solid #33334d;
+}
+.line-color-swatch {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d4c5a0;
+  border-radius: 2px;
+}
+.line-color-value {
+  color: #b8c2d8;
+  font: 10px monospace;
+  white-space: nowrap;
+}
+.line-color-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.rgb-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font: 11px monospace;
+}
+.rgb-input input {
+  width: 64px;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .line-colors {
+    right: 12px;
+    width: calc(100% - 24px);
+  }
+  .line-color-row {
+    grid-template-columns: 52px 18px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .line-color-channels {
+    grid-column: 1 / -1;
+  }
+  .rgb-input input {
+    width: 100%;
+  }
+}
